@@ -108,15 +108,18 @@ section{padding:110px 0 0}
 .tab[aria-pressed=true]{background:var(--kerb);color:#111;border-color:var(--kerb)}
 .menu{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
 .mphoto{position:sticky;top:96px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--asph2)}
-.mphoto img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.mphoto img{width:100%;height:100%;object-fit:cover;background:#fff}
 .mphoto .cap{position:absolute;inset-inline:14px;bottom:14px;background:rgba(17,17,20,.8);backdrop-filter:blur(6px);border-radius:14px;padding:10px 14px;font-weight:700}
 .items{display:grid;gap:12px}
-.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:var(--asph2);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.item{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;transition:border-color .2s;background:var(--asph2);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .item h3{font-family:"Baloo Bhaijaan 2";font-size:1.25rem;font-weight:700;line-height:1.2}
-.item p{color:var(--mute);font-size:.92rem;grid-column:1}
+.item:hover,.item.cur{border-color:var(--red)}
+.item .th{width:84px;height:84px;border-radius:14px;object-fit:cover;background:#fff}
+.item p{color:var(--mute);font-size:.9rem;line-height:1.45;margin:2px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .item .pr{font-weight:700;color:var(--yel);white-space:nowrap}
 .item .pr s{color:var(--mute);font-weight:400;margin-inline-start:6px;font-size:.85rem}
-.add{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:center;gap:6px}
+.add{display:flex;align-items:center}
+.fullmenu{display:inline-flex;margin-top:14px;color:var(--yel);font-weight:700}
 .add button{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.5rem;line-height:1;transition:transform .15s,background-color .15s}
 .add button:active{transform:scale(.92)}
 .add button.has{background:var(--yel);color:#111;font-size:1rem;font-weight:800}
@@ -252,7 +255,7 @@ footer small a{color:var(--kerb)}
 </head>
 <body>
 
-<div class="demo" data-en="Free demo by T Tecks for Cric Crac. Photos and videos are from your Instagram; prices are for preview.">نسخة تجريبية مجانية من T Tecks لكريك كراك. الصور والفيديوهات من صفحتكم، والأسعار للتجربة.</div>
+<div class="demo" data-en="Free demo by T Tecks for Cric Crac, built from your own Instagram and menu.">نسخة تجريبية مجانية من T Tecks لكريك كراك، معمولة من صوركم وفيديوهاتكم ومنيوكم.</div>
 
 <header>
   <nav class="wrap" aria-label="Main">
@@ -319,8 +322,8 @@ footer small a{color:var(--kerb)}
       </div>
       <div class="tabs" role="group" aria-label="Menu" id="tabs"></div>
       <div class="menu rv">
-        <div class="mphoto"><img id="mimg" src="assets/f-pizza.jpg" alt=""><div class="cap" id="mcap"></div></div>
-        <div class="items" id="items"></div>
+        <div class="mphoto"><img id="mimg" src="assets/m1.jpg" alt=""><div class="cap" id="mcap"></div></div>
+        <div><div class="items" id="items"></div><a class="fullmenu" href="https://menu.criccrac.qa/ar" target="_blank" rel="noopener" data-en="See the full menu">شوف المنيو الكامل</a></div>
       </div>
     </div>
   </section>
@@ -516,41 +519,46 @@ function ticker(){
 
 /* ---------- menu + cart ---------- */
 const CATS=[
- {k:"pizza",ar:"بيتزا",en:"Pizza",img:"f-pizza.jpg",cap:["أول بيتزا بعجينة الحبة الكاملة بقطر","The first whole-grain dough pizza in Qatar"]},
- {k:"burger",ar:"برغر",en:"Burgers",img:"f-burger.jpg",cap:["لحم طازة ومشروم وصوص الجبنة","Fresh beef, mushrooms and cheese sauce"]},
- {k:"pasta",ar:"باستا",en:"Pasta",img:"f-pasta.jpg",cap:["باستا كريك كراك، الأكثر طلباً","Cric Crac pasta, the most ordered"]},
- {k:"drinks",ar:"مشروبات وحلو",en:"Drinks & sweets",img:"f-drinks.jpg",cap:["موهيتو، قهوة، وكاسات الحلو","Mojitos, coffee and dessert cups"]},
+ {k:"pizza",ar:"بيتزا",en:"Pizza",cap:["بيتزا محشوة الأطراف، بالحجم الكبير","Stuffed-crust pizza, large size"]},
+ {k:"burger",ar:"بريميوم برجر",en:"Premium burgers",cap:["لحم بقري طازج على الشوي","Fresh beef, flame-grilled"]},
+ {k:"pasta",ar:"باستا",en:"Pasta",cap:["معكرونة كريك كراك، الأكثر طلباً","Cric Crac pasta, the most ordered"]},
+ {k:"starters",ar:"مقبلات",en:"Starters",cap:["للمشاركة بين الجولات","For sharing between rounds"]},
 ];
 const ITEMS=[
- {id:1,c:"pizza",ar:"بيتزا الحبة الكاملة بالخضار",en:"Whole-grain veggie pizza",dar:"عجينة الحبة الكاملة، دجاج وخضار مشكّل",den:"Whole-grain dough, chicken and mixed veg",p:38,b:1},
- {id:2,c:"pizza",ar:"بيبروني",en:"Pepperoni",dar:"موتزاريلا وبيبروني بقري",den:"Mozzarella and beef pepperoni",p:34},
- {id:3,c:"pizza",ar:"مارغريتا",en:"Margherita",dar:"صوص طماطم، موتزاريلا وريحان",den:"Tomato sauce, mozzarella, basil",p:28},
- {id:4,c:"burger",ar:"برغر المشروم والجبنة",en:"Mushroom Swiss burger",dar:"لحم بقري، مشروم وصوص جبنة",den:"Beef patty, mushrooms, cheese sauce",p:36,b:1},
- {id:5,c:"burger",ar:"كلاسيك برغر",en:"Classic burger",dar:"لحم، شيدر، خس وطماطم",den:"Beef, cheddar, lettuce, tomato",p:30},
- {id:6,c:"burger",ar:"كرسبي تشكن",en:"Crispy chicken",dar:"صدر دجاج مقرمش وصوص خاص",den:"Crispy chicken breast, house sauce",p:29},
- {id:7,c:"pasta",ar:"باستا كريك كراك",en:"Cric Crac pasta",dar:"صوص بينك، دجاج وبارميزان",den:"Pink sauce, chicken, parmesan",p:48,o:true,b:1},
- {id:8,c:"pasta",ar:"فيتوتشيني ألفريدو",en:"Fettuccine Alfredo",dar:"كريمة، مشروم ودجاج",den:"Cream, mushrooms, chicken",p:42},
- {id:9,c:"drinks",ar:"موهيتو",en:"Mojito",dar:"فراولة، بلو، أو باشن فروت",den:"Strawberry, blue or passion fruit",p:22},
- {id:10,c:"drinks",ar:"سبانش لاتيه",en:"Spanish latte",dar:"حار أو بارد",den:"Hot or iced",p:20},
- {id:11,c:"drinks",ar:"كاسة كريك كراك",en:"Cric Crac sundae cup",dar:"آيس كريم، صوص وفواكه",den:"Ice cream, sauce and fruit",p:24},
+ {id:1,c:"pizza",img:"m1",ar:"بيتزا لحم سوبر سوبريم",en:"Super Supreme beef pizza",dar:"لحم بقري، بيبروني، فلفل ملوّن وجبنة موزاريلا",den:"Beef, pepperoni, peppers and mozzarella",p:60,b:1},
+ {id:2,c:"pizza",img:"m2",ar:"بيتزا الرانش محشوة الأطراف",en:"Ranch stuffed-crust pizza",dar:"دجاج مشوي، مشروم، طماطم، هالبينو وصوص رانش",den:"Grilled chicken, mushrooms, tomato, jalapeño, ranch",p:57},
+ {id:3,c:"pizza",img:"m3",ar:"بيتزا ببروني محشوة الأطراف",en:"Pepperoni stuffed-crust pizza",dar:"صوص البيتزا السري، موزاريلا وشرائح ببروني",den:"Secret pizza sauce, mozzarella, pepperoni",p:53},
+ {id:4,c:"burger",img:"m4",ar:"سماش برجر لحم",en:"Beef smash burger",dar:"قطعتين لحم مهروس، شيدر، بصل مكرمل وصوص خردل بالعسل",den:"Two smashed patties, cheddar, caramelised onion, honey mustard",p:31,b:1},
+ {id:5,c:"burger",img:"m5",ar:"برجر لحم كراك",en:"Crac beef burger",dar:"لحم مقدد، أفوكادو، شيدر، صوص كريك كراك وحلقات بصل",den:"Beef bacon, avocado, cheddar, Cric Crac sauce, onion rings",p:33},
+ {id:6,c:"burger",img:"m6",ar:"برجر المسافة صفر",en:"Zero Distance burger",dar:"لحم بقري، شيدر، بصل مكرمل، رقائق بطاطس وصوص جبنة",den:"Beef, cheddar, caramelised onion, crushed chips, cheese sauce",p:33},
+ {id:7,c:"burger",img:"m7",ar:"برجر دجاج زنجر",en:"Zinger chicken burger",dar:"قطعتين فيليه دجاج مقرمش، ثاوزند آيلاند وشيدر",den:"Two crispy chicken fillets, thousand island, cheddar",p:29},
+ {id:8,c:"pasta",img:"m8",ar:"معكرونة كريك كراك",en:"Cric Crac pasta",dar:"صوص مشكّل بلمسة حارة، دجاج مشوي، مشروم وفلفل ملوّن",den:"Mixed sauce with a kick, grilled chicken, mushrooms, peppers",p:48,b:1},
+ {id:9,c:"pasta",img:"m9",ar:"فيتوتشيني ألفريدو بالدجاج",en:"Chicken fettuccine Alfredo",dar:"صوص ألفريدو، دجاج مشوي، مشروم وخبز بالثوم",den:"Alfredo sauce, grilled chicken, mushrooms, garlic bread",p:48},
+ {id:10,c:"pasta",img:"m10",ar:"لازانيا",en:"Lasagna",dar:"4 طبقات بلحم البقر المفروم وصوص الكريمة",den:"Four layers with minced beef and cream sauce",p:39},
+ {id:11,c:"starters",img:"m11",ar:"مقبلات مشكّلة",en:"Mixed platter",dar:"لقيمات جبن، حلقات بصل، أصابع موزاريلا وستريبس دجاج",den:"Cheese bites, onion rings, mozzarella sticks, chicken strips",p:42,b:1},
+ {id:12,c:"starters",img:"m12",ar:"دجاج ديناميت",en:"Dynamite chicken",dar:"صدر دجاج مقرمش بصوص حار ومنعش",den:"Crispy chicken breast in a hot, zesty sauce",p:25},
+ {id:13,c:"starters",img:"m13",ar:"صندوق الدجاج كريزي",en:"Crazy chicken box",dar:"دجاج مقرمش فوق بطاطس مع صوص الجبن والذرة",den:"Crispy chicken over fries with cheese sauce and corn",p:33},
 ];
 let cat="pizza"; const cart={}; let mode="t";
 function renderTabs(){ $('#tabs').innerHTML=CATS.map(c=>`<button class="tab" type="button" data-k="${c.k}" aria-pressed="${c.k===cat}">${T(c.ar,c.en)}</button>`).join(""); }
 function renderMenu(){
   const c=CATS.find(x=>x.k===cat);
   $('#mcap').textContent=T(c.cap[0],c.cap[1]);
-  $('#items').innerHTML=ITEMS.filter(i=>i.c===cat).map(i=>{const q=cart[i.id]||0;const p=i.o?Math.round(i.p*.7*100)/100:null;
-    return `<article class="item"><div><h3>${T(i.ar,i.en)}${i.b?`<span class="badge">${T("مميّز","Popular")}</span>`:""}</h3></div>
-    <div class="add"><button type="button" data-id="${i.id}" class="${q?"has":""}" aria-label="${T("أضف","Add")} ${T(i.ar,i.en)}">${q?q+"×":"+"}</button></div>
-    <p>${T(i.dar,i.den)}</p><div class="pr num">${qar(i.p)}</div></article>`}).join("");
+  $('#items').innerHTML=ITEMS.filter(i=>i.c===cat).map(i=>{const q=cart[i.id]||0;
+    return `<article class="item" data-img="${i.img}"><img class="th" src="assets/${i.img}.jpg" alt="" loading="lazy"><div><h3>${T(i.ar,i.en)}${i.b?`<span class="badge">${T("الأكثر طلباً","Popular")}</span>`:""}</h3>
+    <p>${T(i.dar,i.den)}</p><div class="pr num">${qar(i.p)}</div></div>
+    <div class="add"><button type="button" data-id="${i.id}" class="${q?"has":""}" aria-label="${T("أضف","Add")} ${T(i.ar,i.en)}">${q?q+"×":"+"}</button></div></article>`}).join("");
   if(G) gsap.from('#items .item',{y:18,opacity:0,duration:.4,stagger:.05,ease:"power2.out"});
 }
+function showImg(name){const im=$('#mimg'),src="assets/"+name+".jpg";
+  $$('#items .item').forEach(x=>x.classList.toggle('cur',x.dataset.img===name));
+  if(im.getAttribute('src')===src)return;
+  if(G){gsap.killTweensOf(im);gsap.to(im,{opacity:0,scale:1.04,duration:.15,onComplete:()=>{im.src=src;gsap.to(im,{opacity:1,scale:1,duration:.3})}})}else im.src=src;}
+$('#items').addEventListener('pointerover',e=>{const it=e.target.closest('.item');if(it)showImg(it.dataset.img)});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.dataset.k===cat)return;cat=b.dataset.k;renderTabs();
-  const im=$('#mimg');const src="assets/"+CATS.find(x=>x.k===cat).img;
-  if(G){gsap.to(im,{opacity:0,scale:1.04,duration:.2,onComplete:()=>{im.src=src;gsap.to(im,{opacity:1,scale:1,duration:.35})}})}else im.src=src;
-  renderMenu();});
+  renderMenu();showImg(ITEMS.find(i=>i.c===cat).img);});
 $('#items').addEventListener('click',e=>{const b=e.target.closest('.add button');if(!b)return;const id=+b.dataset.id;cart[id]=(cart[id]||0)+1;
-  b.classList.add('has');b.textContent=cart[id]+"×";
+  b.classList.add('has');b.textContent=cart[id]+"×";showImg(ITEMS.find(i=>i.id===id).img);
   if(G){gsap.fromTo(b,{scale:.7},{scale:1,duration:.4,ease:"back.out(3)"});gsap.fromTo('#cc',{scale:1.6},{scale:1,duration:.4,ease:"back.out(3)"});}
   cartUI();});
 function lines(){return Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({i:ITEMS.find(x=>x.id==id),q}))}
